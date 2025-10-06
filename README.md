@@ -1,73 +1,77 @@
-# React + TypeScript + Vite
+# Sistema de Registro de Afiliados - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[![Visitar Demo](https://img.shields.io/badge/Live%20Demo-Ver%20Aplicación-blue?style=for-the-badge)](https://main.dciv85z16zfu6.amplifyapp.com/)
 
-Currently, two official plugins are available:
+Este repositorio contiene la aplicación de frontend para el sistema de registro de afiliados. La interfaz está construida con **React**, **TypeScript** y **Vite**, y utiliza una suite de herramientas modernas para una experiencia de usuario fluida y reactiva.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ Features (Funcionalidades)
 
-## React Compiler
+- **Formulario de Registro:** Permite la creación de nuevos afiliados con validaciones de campos.
+- **Feedback en Tiempo Real:** Muestra mensajes de éxito y error, y deshabilita botones durante las operaciones de carga para mejorar la UX.
+- **Listado de Afiliados:** Muestra todos los afiliados en un `DataGrid` interactivo con ordenamiento y paginación.
+- **Widgets de Resumen:** Presenta tarjetas con el total de afiliados y la suma de sus cuotas.
+- **Eliminación de Registros:** Permite eliminar afiliados directamente desde la tabla con un diálogo de confirmación.
+- **Diseño Personalizado:** Utiliza un tema personalizado de Material-UI basado en los colores de la marca.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tech Stack (Tecnologías Utilizadas)
 
-## Expanding the ESLint configuration
+- **Framework:** React con TypeScript y Vite.
+- **UI y Estilos:** Material-UI (MUI) y MUI X DataGrid.
+- **Gestión de Estado del Servidor:** TanStack Query (React Query) para fetching, caching y mutaciones.
+- **Cliente HTTP:** Axios.
+- **Despliegue:** AWS Amplify.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🚀 Cómo Empezar (Desarrollo Local)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Sigue estos pasos para levantar el entorno de desarrollo localmente.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### **Pre-requisitos**
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- [Node.js](https://nodejs.org/en/) (v20 o superior recomendado por la configuración de Vite).
+- `npm` o `yarn`.
+- El **[Servidor Backend](https://github.com/bl3r3/vene-afiliates)** debe estar corriendo localmente o en producción.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### **Instalación y Ejecución**
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1.  **Clona el repositorio:**
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+    ```bash
+    # (Si aún no lo has hecho)
+    git clone [https://github.com/bl3r3/afiliados-front.git](https://github.com/bl3r3/afiliados-front.git)
+    cd afiliados-front
+    ```
+
+2.  **Crea el archivo de variables de entorno:**
+    Crea un archivo llamado `.env` en la raíz del proyecto y añade la URL de tu API de backend.
+
+    _Para desarrollo local:_
+
+    ```env
+    VITE_API_URL=http://localhost:3000/afiliados
+    ```
+
+    _Para conectar con el backend en producción:_
+
+    ```env
+    VITE_API_URL=[URL_DE_TU_BACKEND_EN_PRODUCCION]/afiliados
+    ```
+
+3.  **Instala las dependencias del proyecto:**
+
+    ```bash
+    npm install
+    ```
+
+4.  **Ejecuta la aplicación en modo de desarrollo:**
+    La aplicación se ejecutará en `http://localhost:5173` (o el puerto que indique Vite).
+    ```bash
+    npm run dev
+    ```
+
+## ☁️ Despliegue (Deployment)
+
+La aplicación está desplegada en **AWS Amplify** y se actualiza automáticamente con cada `push` a la rama `main`.
+
+La versión en producción se puede visitar en la siguiente URL:
+
+**[https://main.dciv85z16zfu6.amplifyapp.com/](https://main.dciv85z16zfu6.amplifyapp.com/)**
