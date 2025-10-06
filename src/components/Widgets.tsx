@@ -9,8 +9,9 @@ interface WidgetsProps {
 export const Widgets = ({ totalAfiliados, totalCuotas }: WidgetsProps) => {
   return (
     <Grid container spacing={3} sx={{ mb: 4 }}>
-      <Grid item xs={12} sm={6}>
+      <Grid size={4}>
         <Paper
+          component="div"
           elevation={3}
           variant="outlined"
           sx={{
@@ -29,8 +30,9 @@ export const Widgets = ({ totalAfiliados, totalCuotas }: WidgetsProps) => {
         </Paper>
       </Grid>
 
-      <Grid item xs={12} sm={6}>
+      <Grid size={4}>
         <Paper
+          component="div"
           elevation={2}
           variant="outlined"
           sx={{
